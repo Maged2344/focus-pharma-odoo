@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="focus_pos_override_view_list" model="ir.ui.view">
+        <field name="name">focus.pos.override.list</field>
+        <field name="model">focus.pos.override</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'approved'" decoration-danger="state == 'rejected'">
+                <field name="name"/>
+                <field name="pos_order_id"/>
+                <field name="override_type"/>
+                <field name="requested_by_id"/>
+                <field name="approved_by_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_pos_override_view_form" model="ir.ui.view">
+        <field name="name">focus.pos.override.form</field>
+        <field name="model">focus.pos.override</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Approve" invisible="state != 'draft'" groups="focus_base.group_focus_manager"/>
+                    <button name="action_reject" type="object" string="Reject" invisible="state != 'draft'" groups="focus_base.group_focus_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="pos_order_id"/>
+                            <field name="override_type"/>
+                        </group>
+                        <group>
+                            <field name="requested_by_id"/>
+                            <field name="approved_by_id"/>
+                        </group>
+                    </group>
+                    <field name="reason"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_pos_override_action" model="ir.actions.act_window">
+        <field name="name">POS Overrides</field>
+        <field name="res_model">focus.pos.override</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_pos_shift_report_view_list" model="ir.ui.view">
+        <field name="name">focus.pos.shift.report.list</field>
+        <field name="model">focus.pos.shift.report</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="date"/>
+                <field name="cashier_id"/>
+                <field name="session_id"/>
+                <field name="order_count"/>
+                <field name="sales_total"/>
+                <field name="insurance_total"/>
+                <field name="discount_total"/>
+                <field name="gross_profit_total"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_pos_shift_report_view_form" model="ir.ui.view">
+        <field name="name">focus.pos.shift.report.form</field>
+        <field name="model">focus.pos.shift.report</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="date"/>
+                            <field name="cashier_id"/>
+                            <field name="session_id"/>
+                            <field name="currency_id"/>
+                        </group>
+                        <group>
+                            <field name="order_count"/>
+                            <field name="invoice_count"/>
+                            <field name="return_count"/>
+                            <field name="void_count"/>
+                            <field name="sales_total"/>
+                            <field name="insurance_total"/>
+                            <field name="discount_total"/>
+                            <field name="gross_profit_total"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_pos_shift_report_action" model="ir.actions.act_window">
+        <field name="name">POS Shift Reports</field>
+        <field name="res_model">focus.pos.shift.report</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_pos_order_view_form_inherit" model="ir.ui.view">
+        <field name="name">pos.order.form.focus.pos</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Focus Pharma POS">
+                    <field name="focus_insurance_member_id"/>
+                    <field name="focus_patient_amount"/>
+                    <field name="focus_insurer_amount"/>
+                    <field name="focus_insurance_claim_id"/>
+                    <field name="focus_instapay_reference"/>
+                    <field name="focus_bank_pos_reference"/>
+                    <field name="focus_legal_invoice_requested"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="focus_pos_payment_method_view_form_inherit" model="ir.ui.view">
+        <field name="name">pos.payment.method.form.focus.pos</field>
+        <field name="model">pos.payment.method</field>
+        <field name="inherit_id" ref="point_of_sale.pos_payment_method_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group" position="inside">
+                <group string="Focus Pharma Payment">
+                    <field name="focus_payment_channel"/>
+                    <field name="focus_requires_reference"/>
+                    <field name="focus_branch_id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="focus_pos_payment_method_view_tree_inherit" model="ir.ui.view">
+        <field name="name">pos.payment.method.list.focus.pos</field>
+        <field name="model">pos.payment.method</field>
+        <field name="inherit_id" ref="point_of_sale.pos_payment_method_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="focus_payment_channel" optional="show"/>
+                <field name="focus_requires_reference" optional="show"/>
+                <field name="focus_branch_id" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem id="focus_pos_menu" name="POS" parent="focus_base.focus_root_menu" sequence="15" groups="focus_base.group_focus_user"/>
+    <menuitem id="focus_pos_shift_report_menu" name="Shift Reports" parent="focus_pos_menu" action="focus_pos_shift_report_action" sequence="10"/>
+    <menuitem id="focus_pos_override_menu" name="Supervisor Overrides" parent="focus_pos_menu" action="focus_pos_override_action" sequence="20"/>
+</odoo>

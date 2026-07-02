@@ -1,0 +1,19 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_focus_supplier_offer_user,focus.supplier.offer user,model_focus_supplier_offer,focus_base.group_focus_user,1,0,0,0
+access_focus_supplier_offer_manager,focus.supplier.offer manager,model_focus_supplier_offer,focus_base.group_focus_manager,1,1,1,0
+access_focus_supplier_offer_admin,focus.supplier.offer admin,model_focus_supplier_offer,focus_base.group_focus_admin,1,1,1,1
+access_focus_purchase_budget_user,focus.purchase.budget user,model_focus_purchase_budget,focus_base.group_focus_user,1,0,0,0
+access_focus_purchase_budget_manager,focus.purchase.budget manager,model_focus_purchase_budget,focus_base.group_focus_manager,1,1,1,0
+access_focus_purchase_budget_admin,focus.purchase.budget admin,model_focus_purchase_budget,focus_base.group_focus_admin,1,1,1,1
+access_focus_purchase_match_user,focus.purchase.match user,model_focus_purchase_match,focus_base.group_focus_user,1,0,0,0
+access_focus_purchase_match_manager,focus.purchase.match manager,model_focus_purchase_match,focus_base.group_focus_manager,1,1,1,0
+access_focus_purchase_match_admin,focus.purchase.match admin,model_focus_purchase_match,focus_base.group_focus_admin,1,1,1,1
+access_focus_supplier_reconciliation_user,focus.supplier.reconciliation user,model_focus_supplier_reconciliation,focus_base.group_focus_user,1,0,0,0
+access_focus_supplier_reconciliation_manager,focus.supplier.reconciliation manager,model_focus_supplier_reconciliation,focus_base.group_focus_manager,1,1,1,0
+access_focus_supplier_reconciliation_admin,focus.supplier.reconciliation admin,model_focus_supplier_reconciliation,focus_base.group_focus_admin,1,1,1,1
+access_focus_supplier_return_user,focus.supplier.return user,model_focus_supplier_return,focus_base.group_focus_user,1,0,0,0
+access_focus_supplier_return_manager,focus.supplier.return manager,model_focus_supplier_return,focus_base.group_focus_manager,1,1,1,0
+access_focus_supplier_return_admin,focus.supplier.return admin,model_focus_supplier_return,focus_base.group_focus_admin,1,1,1,1
+access_focus_purchase_status_report_user,focus.purchase.status.report user,model_focus_purchase_status_report,focus_base.group_focus_user,1,0,0,0
+access_focus_purchase_status_report_manager,focus.purchase.status.report manager,model_focus_purchase_status_report,focus_base.group_focus_manager,1,1,1,0
+access_focus_purchase_status_report_admin,focus.purchase.status.report admin,model_focus_purchase_status_report,focus_base.group_focus_admin,1,1,1,1

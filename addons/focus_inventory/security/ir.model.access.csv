@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_focus_inventory_policy_user,focus.inventory.policy user,model_focus_inventory_policy,focus_base.group_focus_user,1,0,0,0
+access_focus_inventory_policy_manager,focus.inventory.policy manager,model_focus_inventory_policy,focus_base.group_focus_manager,1,1,1,0
+access_focus_inventory_policy_admin,focus.inventory.policy admin,model_focus_inventory_policy,focus_base.group_focus_admin,1,1,1,1
+access_focus_expiry_watch_user,focus.expiry.watch user,model_focus_expiry_watch,focus_base.group_focus_user,1,0,0,0
+access_focus_expiry_watch_manager,focus.expiry.watch manager,model_focus_expiry_watch,focus_base.group_focus_manager,1,1,1,0
+access_focus_expiry_watch_admin,focus.expiry.watch admin,model_focus_expiry_watch,focus_base.group_focus_admin,1,1,1,1
+access_focus_internal_transfer_user,focus.internal.transfer user,model_focus_internal_transfer,focus_base.group_focus_user,1,1,1,0
+access_focus_internal_transfer_line_user,focus.internal.transfer.line user,model_focus_internal_transfer_line,focus_base.group_focus_user,1,1,1,0
+access_focus_physical_count_user,focus.physical.count user,model_focus_physical_count,focus_base.group_focus_user,1,1,1,0
+access_focus_physical_count_line_user,focus.physical.count.line user,model_focus_physical_count_line,focus_base.group_focus_user,1,1,1,0
+access_focus_inventory_writeoff_user,focus.inventory.writeoff user,model_focus_inventory_writeoff,focus_base.group_focus_user,1,1,1,0
+access_focus_inventory_snapshot_user,focus.inventory.snapshot user,model_focus_inventory_snapshot,focus_base.group_focus_user,1,1,1,0
+access_focus_inventory_snapshot_line_user,focus.inventory.snapshot.line user,model_focus_inventory_snapshot_line,focus_base.group_focus_user,1,1,1,0

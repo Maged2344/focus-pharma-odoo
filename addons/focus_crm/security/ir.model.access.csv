@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_focus_whatsapp_template_user,focus.whatsapp.template user,model_focus_whatsapp_template,focus_base.group_focus_user,1,0,0,0
+access_focus_whatsapp_template_manager,focus.whatsapp.template manager,model_focus_whatsapp_template,focus_base.group_focus_manager,1,1,1,0
+access_focus_whatsapp_template_admin,focus.whatsapp.template admin,model_focus_whatsapp_template,focus_base.group_focus_admin,1,1,1,1
+access_focus_crm_event_user,focus.crm.event user,model_focus_crm_event,focus_base.group_focus_user,1,1,1,0
+access_focus_crm_event_manager,focus.crm.event manager,model_focus_crm_event,focus_base.group_focus_manager,1,1,1,0
+access_focus_crm_event_admin,focus.crm.event admin,model_focus_crm_event,focus_base.group_focus_admin,1,1,1,1

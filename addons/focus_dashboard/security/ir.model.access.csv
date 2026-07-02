@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_focus_dashboard_board_user,focus.dashboard.board user,model_focus_dashboard_board,focus_base.group_focus_user,1,0,0,0
+access_focus_dashboard_tile_user,focus.dashboard.tile user,model_focus_dashboard_tile,focus_base.group_focus_user,1,0,0,0
+access_focus_dashboard_board_manager,focus.dashboard.board manager,model_focus_dashboard_board,focus_base.group_focus_manager,1,1,1,0
+access_focus_dashboard_tile_manager,focus.dashboard.tile manager,model_focus_dashboard_tile,focus_base.group_focus_manager,1,1,1,0
+access_focus_dashboard_board_admin,focus.dashboard.board admin,model_focus_dashboard_board,focus_base.group_focus_admin,1,1,1,1
+access_focus_dashboard_tile_admin,focus.dashboard.tile admin,model_focus_dashboard_tile,focus_base.group_focus_admin,1,1,1,1

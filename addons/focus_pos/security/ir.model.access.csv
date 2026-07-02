@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_focus_pos_override_user,focus.pos.override user,model_focus_pos_override,focus_base.group_focus_user,1,1,1,0
+access_focus_pos_override_manager,focus.pos.override manager,model_focus_pos_override,focus_base.group_focus_manager,1,1,1,0
+access_focus_pos_override_admin,focus.pos.override admin,model_focus_pos_override,focus_base.group_focus_admin,1,1,1,1
+access_focus_pos_shift_report_user,focus.pos.shift.report user,model_focus_pos_shift_report,focus_base.group_focus_user,1,0,0,0
+access_focus_pos_shift_report_manager,focus.pos.shift.report manager,model_focus_pos_shift_report,focus_base.group_focus_manager,1,1,1,0
+access_focus_pos_shift_report_admin,focus.pos.shift.report admin,model_focus_pos_shift_report,focus_base.group_focus_admin,1,1,1,1
+access_focus_pos_stock_lookup_user,focus.pos.stock.lookup user,model_focus_pos_stock_lookup,focus_base.group_focus_user,1,1,1,1

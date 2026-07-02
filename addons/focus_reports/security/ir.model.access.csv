@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_focus_report_snapshot_user,focus.report.snapshot user,model_focus_report_snapshot,focus_base.group_focus_user,1,0,0,0
+access_focus_report_snapshot_manager,focus.report.snapshot manager,model_focus_report_snapshot,focus_base.group_focus_manager,1,1,1,0
+access_focus_report_snapshot_admin,focus.report.snapshot admin,model_focus_report_snapshot,focus_base.group_focus_admin,1,1,1,1
+access_focus_report_metric_user,focus.report.metric user,model_focus_report_metric,focus_base.group_focus_user,1,0,0,0
+access_focus_report_metric_manager,focus.report.metric manager,model_focus_report_metric,focus_base.group_focus_manager,1,1,1,0
+access_focus_report_metric_admin,focus.report.metric admin,model_focus_report_metric,focus_base.group_focus_admin,1,1,1,1
+access_focus_report_export_user,focus.report.export user,model_focus_report_export,focus_base.group_focus_user,1,0,0,0
+access_focus_report_export_manager,focus.report.export manager,model_focus_report_export,focus_base.group_focus_manager,1,1,1,0
+access_focus_report_export_admin,focus.report.export admin,model_focus_report_export,focus_base.group_focus_admin,1,1,1,1
+access_focus_report_schedule_user,focus.report.schedule user,model_focus_report_schedule,focus_base.group_focus_user,1,0,0,0
+access_focus_report_schedule_manager,focus.report.schedule manager,model_focus_report_schedule,focus_base.group_focus_manager,1,1,1,0
+access_focus_report_schedule_admin,focus.report.schedule admin,model_focus_report_schedule,focus_base.group_focus_admin,1,1,1,1

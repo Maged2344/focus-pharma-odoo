@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="focus_redistribution_plan_view_list" model="ir.ui.view">
+        <field name="name">focus.redistribution.plan.list</field>
+        <field name="model">focus.redistribution.plan</field>
+        <field name="arch" type="xml">
+            <list decoration-warning="state == 'submitted'" decoration-success="state == 'approved'">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="source_branch_id"/>
+                <field name="source_location_id"/>
+                <field name="days_cover_threshold"/>
+                <field name="expiry_urgent_days"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_redistribution_plan_view_form" model="ir.ui.view">
+        <field name="name">focus.redistribution.plan.form</field>
+        <field name="model">focus.redistribution.plan</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generate" type="object" string="Generate" invisible="state not in ('draft', 'generated')"/>
+                    <button name="action_submit" type="object" string="Submit" invisible="state != 'generated'"/>
+                    <button name="action_approve" type="object" string="Approve" invisible="state != 'submitted'" groups="focus_base.group_focus_manager"/>
+                    <button name="action_create_internal_transfers" type="object" string="Create Internal Transfers" invisible="state != 'approved'" groups="focus_base.group_focus_manager"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('approved', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,generated,submitted,approved,executed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_internal_transfers" type="object" class="oe_stat_button" icon="fa-exchange">
+                            <field name="transfer_count" widget="statinfo" string="Transfers"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="company_id"/>
+                            <field name="date"/>
+                            <field name="source_branch_id"/>
+                            <field name="source_location_id"/>
+                        </group>
+                        <group>
+                            <field name="days_cover_threshold"/>
+                            <field name="expiry_urgent_days"/>
+                            <field name="approval_request_id"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <list editable="bottom" decoration-danger="near_expiry" decoration-info="recommendation_type == 'branch_transfer'">
+                            <field name="near_expiry"/>
+                            <field name="recommendation_type"/>
+                            <field name="product_id"/>
+                            <field name="lot_id"/>
+                            <field name="expiration_date"/>
+                            <field name="source_branch_id"/>
+                            <field name="source_location_id"/>
+                            <field name="destination_branch_id"/>
+                            <field name="destination_location_id"/>
+                            <field name="on_hand_qty"/>
+                            <field name="excess_qty"/>
+                            <field name="days_cover"/>
+                            <field name="recommended_qty"/>
+                            <field name="transfer_id"/>
+                            <field name="owner_user_id"/>
+                            <field name="state"/>
+                            <field name="escalation_note"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_redistribution_plan_action" model="ir.actions.act_window">
+        <field name="name">Redistribution Plans</field>
+        <field name="res_model">focus.redistribution.plan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="focus_redistribution_menu" name="Redistribution" parent="focus_base.focus_root_menu" sequence="55" groups="focus_base.group_focus_user"/>
+    <menuitem id="focus_redistribution_plan_menu" name="Plans" parent="focus_redistribution_menu" action="focus_redistribution_plan_action" sequence="10"/>
+</odoo>

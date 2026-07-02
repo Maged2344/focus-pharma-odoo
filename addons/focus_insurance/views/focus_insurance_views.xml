@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="focus_insurance_company_view_list" model="ir.ui.view">
+        <field name="name">focus.insurance.company.list</field>
+        <field name="model">focus.insurance.company</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="statement_day"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_insurance_company_view_form" model="ir.ui.view">
+        <field name="name">focus.insurance.company.form</field>
+        <field name="model">focus.insurance.company</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="partner_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="statement_day"/>
+                            <field name="payment_term_id"/>
+                            <field name="contact_user_id"/>
+                        </group>
+                    </group>
+                    <field name="notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_insurance_company_action" model="ir.actions.act_window">
+        <field name="name">Insurance Companies</field>
+        <field name="res_model">focus.insurance.company</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_insurance_scheme_view_list" model="ir.ui.view">
+        <field name="name">focus.insurance.scheme.list</field>
+        <field name="model">focus.insurance.scheme</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="company_id"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="copay_percent"/>
+                <field name="annual_limit"/>
+                <field name="approval_required_amount"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_insurance_scheme_view_form" model="ir.ui.view">
+        <field name="name">focus.insurance.scheme.form</field>
+        <field name="model">focus.insurance.scheme</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="currency_id"/>
+                            <field name="copay_percent"/>
+                            <field name="annual_limit"/>
+                            <field name="approval_required_amount"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Exclusions">
+                            <field name="excluded_product_ids" widget="many2many_tags"/>
+                            <field name="excluded_category_ids" widget="many2many_tags"/>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_insurance_scheme_action" model="ir.actions.act_window">
+        <field name="name">Insurance Schemes</field>
+        <field name="res_model">focus.insurance.scheme</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_insurance_member_view_list" model="ir.ui.view">
+        <field name="name">focus.insurance.member.list</field>
+        <field name="model">focus.insurance.member</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'expired'" decoration-muted="state == 'suspended'">
+                <field name="partner_id"/>
+                <field name="card_number"/>
+                <field name="national_id"/>
+                <field name="mobile"/>
+                <field name="scheme_id"/>
+                <field name="date_end"/>
+                <field name="remaining_amount"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_insurance_member_view_form" model="ir.ui.view">
+        <field name="name">focus.insurance.member.form</field>
+        <field name="model">focus.insurance.member</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="scheme_id"/>
+                            <field name="company_id"/>
+                            <field name="state"/>
+                        </group>
+                        <group>
+                            <field name="card_number"/>
+                            <field name="national_id"/>
+                            <field name="mobile"/>
+                            <field name="policy_number"/>
+                        </group>
+                    </group>
+                    <group string="Coverage">
+                        <field name="date_start"/>
+                        <field name="date_end"/>
+                        <field name="coverage_limit"/>
+                        <field name="used_amount"/>
+                        <field name="remaining_amount"/>
+                        <field name="currency_id"/>
+                    </group>
+                    <field name="notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_insurance_member_action" model="ir.actions.act_window">
+        <field name="name">Insurance Members</field>
+        <field name="res_model">focus.insurance.member</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_insurance_claim_view_list" model="ir.ui.view">
+        <field name="name">focus.insurance.claim.list</field>
+        <field name="model">focus.insurance.claim</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'rejected'" decoration-success="state == 'paid'">
+                <field name="name"/>
+                <field name="service_date"/>
+                <field name="partner_id"/>
+                <field name="scheme_id"/>
+                <field name="amount_total"/>
+                <field name="patient_amount"/>
+                <field name="insurer_amount"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_insurance_claim_view_form" model="ir.ui.view">
+        <field name="name">focus.insurance.claim.form</field>
+        <field name="model">focus.insurance.claim</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve" invisible="state != 'submitted'" groups="focus_base.group_focus_manager"/>
+                    <button name="action_reject" type="object" string="Reject" invisible="state != 'submitted'" groups="focus_base.group_focus_manager"/>
+                    <button name="action_mark_paid" type="object" string="Mark Paid" invisible="state != 'approved'" groups="focus_base.group_focus_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,paid"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="service_date"/>
+                            <field name="member_id"/>
+                            <field name="partner_id"/>
+                            <field name="scheme_id"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="sale_order_id"/>
+                            <field name="invoice_id"/>
+                            <field name="amount_total"/>
+                            <field name="patient_amount"/>
+                            <field name="insurer_amount"/>
+                            <field name="currency_id"/>
+                        </group>
+                    </group>
+                    <group string="Rejection">
+                        <field name="rejection_reason"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_insurance_claim_action" model="ir.actions.act_window">
+        <field name="name">Insurance Claims</field>
+        <field name="res_model">focus.insurance.claim</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_insurance_statement_view_list" model="ir.ui.view">
+        <field name="name">focus.insurance.statement.list</field>
+        <field name="model">focus.insurance.statement</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'paid'" decoration-warning="state == 'partial'">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="scheme_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="claim_count"/>
+                <field name="insurer_amount"/>
+                <field name="collected_amount"/>
+                <field name="balance_amount"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_insurance_statement_view_form" model="ir.ui.view">
+        <field name="name">focus.insurance.statement.form</field>
+        <field name="model">focus.insurance.statement</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generate_lines" type="object" string="Generate Lines" invisible="state not in ('draft', 'generated')"/>
+                    <button name="action_submit" type="object" string="Submit" invisible="state != 'generated'"/>
+                    <button name="action_reconcile" type="object" string="Reconcile" invisible="state not in ('submitted', 'partial')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('paid', 'cancel')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,generated,submitted,partial,paid"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="company_id"/>
+                            <field name="scheme_id"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                        <group>
+                            <field name="currency_id"/>
+                            <field name="claim_count"/>
+                            <field name="amount_total"/>
+                            <field name="patient_amount"/>
+                            <field name="insurer_amount"/>
+                            <field name="collected_amount"/>
+                            <field name="balance_amount"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Claims">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="claim_id"/>
+                                    <field name="service_date"/>
+                                    <field name="partner_id"/>
+                                    <field name="amount_total"/>
+                                    <field name="patient_amount"/>
+                                    <field name="insurer_amount"/>
+                                    <field name="claim_state"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Collections">
+                            <field name="collection_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="payment_date"/>
+                                    <field name="amount"/>
+                                    <field name="payment_reference"/>
+                                    <field name="journal_id"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_insurance_statement_action" model="ir.actions.act_window">
+        <field name="name">Insurance Statements</field>
+        <field name="res_model">focus.insurance.statement</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_insurance_collection_view_list" model="ir.ui.view">
+        <field name="name">focus.insurance.collection.list</field>
+        <field name="model">focus.insurance.collection</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'confirmed'">
+                <field name="name"/>
+                <field name="statement_id"/>
+                <field name="company_id"/>
+                <field name="scheme_id"/>
+                <field name="payment_date"/>
+                <field name="amount"/>
+                <field name="payment_reference"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_insurance_collection_view_form" model="ir.ui.view">
+        <field name="name">focus.insurance.collection.form</field>
+        <field name="model">focus.insurance.collection</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancel'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="statement_id"/>
+                            <field name="company_id"/>
+                            <field name="scheme_id"/>
+                        </group>
+                        <group>
+                            <field name="payment_date"/>
+                            <field name="amount"/>
+                            <field name="currency_id"/>
+                            <field name="payment_reference"/>
+                            <field name="journal_id"/>
+                        </group>
+                    </group>
+                    <field name="notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_insurance_collection_action" model="ir.actions.act_window">
+        <field name="name">Insurance Collections</field>
+        <field name="res_model">focus.insurance.collection</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_insurance_dispute_batch_view_list" model="ir.ui.view">
+        <field name="name">focus.insurance.dispute.batch.list</field>
+        <field name="model">focus.insurance.dispute.batch</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="scheme_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_insurance_dispute_batch_view_form" model="ir.ui.view">
+        <field name="name">focus.insurance.dispute.batch.form</field>
+        <field name="model">focus.insurance.dispute.batch</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generate" type="object" string="Generate Rejections" invisible="state not in ('draft', 'generated')"/>
+                    <button name="action_prepare_export" type="object" string="Prepare Export" invisible="state != 'generated'"/>
+                    <button name="action_close" type="object" string="Close" invisible="state != 'exported'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,generated,exported,closed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="company_id"/>
+                            <field name="scheme_id"/>
+                        </group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Rejected Claims">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="claim_id"/>
+                                    <field name="service_date"/>
+                                    <field name="partner_id"/>
+                                    <field name="scheme_id"/>
+                                    <field name="insurer_amount"/>
+                                    <field name="dispute_reason"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Export">
+                            <field name="export_payload"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_insurance_dispute_batch_action" model="ir.actions.act_window">
+        <field name="name">Insurance Disputes</field>
+        <field name="res_model">focus.insurance.dispute.batch</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="focus_insurance_menu" name="Insurance" parent="focus_base.focus_root_menu" sequence="30" groups="focus_base.group_focus_user"/>
+    <menuitem id="focus_insurance_claim_menu" name="Claims" parent="focus_insurance_menu" action="focus_insurance_claim_action" sequence="10"/>
+    <menuitem id="focus_insurance_statement_menu" name="Statements" parent="focus_insurance_menu" action="focus_insurance_statement_action" sequence="20" groups="focus_base.group_focus_manager"/>
+    <menuitem id="focus_insurance_collection_menu" name="Collections" parent="focus_insurance_menu" action="focus_insurance_collection_action" sequence="30" groups="focus_base.group_focus_manager"/>
+    <menuitem id="focus_insurance_dispute_batch_menu" name="Disputes" parent="focus_insurance_menu" action="focus_insurance_dispute_batch_action" sequence="40" groups="focus_base.group_focus_manager"/>
+    <menuitem id="focus_insurance_member_menu" name="Members" parent="focus_insurance_menu" action="focus_insurance_member_action" sequence="50"/>
+    <menuitem id="focus_insurance_scheme_menu" name="Schemes" parent="focus_insurance_menu" action="focus_insurance_scheme_action" sequence="60" groups="focus_base.group_focus_manager"/>
+    <menuitem id="focus_insurance_company_menu" name="Companies" parent="focus_insurance_menu" action="focus_insurance_company_action" sequence="70" groups="focus_base.group_focus_manager"/>
+</odoo>

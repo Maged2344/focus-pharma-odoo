@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sequence_focus_helpdesk_ticket" model="ir.sequence">
+        <field name="name">Focus Helpdesk Ticket</field>
+        <field name="code">focus.helpdesk.ticket</field>
+        <field name="prefix">HD/%(year)s/</field>
+        <field name="padding">6</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

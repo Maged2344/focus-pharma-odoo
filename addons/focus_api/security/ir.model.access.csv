@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_focus_api_token_user,focus.api.token user,model_focus_api_token,focus_base.group_focus_user,1,0,0,0
+access_focus_api_log_user,focus.api.log user,model_focus_api_log,focus_base.group_focus_user,1,0,0,0
+access_focus_api_idempotency_user,focus.api.idempotency.key user,model_focus_api_idempotency_key,focus_base.group_focus_user,1,0,0,0
+access_focus_api_token_manager,focus.api.token manager,model_focus_api_token,focus_base.group_focus_manager,1,1,1,0
+access_focus_api_log_manager,focus.api.log manager,model_focus_api_log,focus_base.group_focus_manager,1,1,1,0
+access_focus_api_idempotency_manager,focus.api.idempotency.key manager,model_focus_api_idempotency_key,focus_base.group_focus_manager,1,1,1,0
+access_focus_api_token_admin,focus.api.token admin,model_focus_api_token,focus_base.group_focus_admin,1,1,1,1
+access_focus_api_log_admin,focus.api.log admin,model_focus_api_log,focus_base.group_focus_admin,1,1,1,1
+access_focus_api_idempotency_admin,focus.api.idempotency.key admin,model_focus_api_idempotency_key,focus_base.group_focus_admin,1,1,1,1

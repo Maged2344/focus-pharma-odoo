@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="focus_partner_form_inherit_crm" model="ir.ui.view">
+        <field name="name">res.partner.form.focus.crm</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Focus CRM">
+                    <group>
+                        <group string="Lookup">
+                            <field name="focus_national_id"/>
+                            <field name="focus_insurance_card"/>
+                            <field name="focus_birthdate"/>
+                            <field name="focus_preferred_branch_id"/>
+                            <field name="focus_whatsapp_opt_in"/>
+                        </group>
+                        <group string="Loyalty">
+                            <field name="focus_loyalty_points"/>
+                            <field name="focus_wallet_balance"/>
+                            <field name="currency_id"/>
+                            <field name="focus_last_sale_date"/>
+                            <field name="focus_google_review_requested"/>
+                        </group>
+                    </group>
+                    <group string="Refill Notes">
+                        <field name="focus_chronic_medication_note"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="focus_whatsapp_template_view_list" model="ir.ui.view">
+        <field name="name">focus.whatsapp.template.list</field>
+        <field name="model">focus.whatsapp.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="trigger_type"/>
+                <field name="language"/>
+                <field name="provider_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_whatsapp_template_view_form" model="ir.ui.view">
+        <field name="name">focus.whatsapp.template.form</field>
+        <field name="model">focus.whatsapp.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="trigger_type"/>
+                        <field name="language"/>
+                        <field name="subject"/>
+                        <field name="provider_id"/>
+                        <field name="active"/>
+                    </group>
+                    <field name="body"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_whatsapp_template_action" model="ir.actions.act_window">
+        <field name="name">WhatsApp Templates</field>
+        <field name="res_model">focus.whatsapp.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_crm_event_view_list" model="ir.ui.view">
+        <field name="name">focus.crm.event.list</field>
+        <field name="model">focus.crm.event</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'sent'" decoration-danger="state == 'failed'">
+                <field name="event_date"/>
+                <field name="partner_id"/>
+                <field name="event_type"/>
+                <field name="template_id"/>
+                <field name="notification_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_crm_event_view_form" model="ir.ui.view">
+        <field name="name">focus.crm.event.form</field>
+        <field name="model">focus.crm.event</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_queue_whatsapp" type="object" string="Queue WhatsApp" invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('sent', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,queued,sent"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="event_type"/>
+                            <field name="event_date"/>
+                            <field name="template_id"/>
+                        </group>
+                        <group>
+                            <field name="notification_id"/>
+                            <field name="related_model"/>
+                            <field name="related_id"/>
+                        </group>
+                    </group>
+                    <field name="note"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_crm_event_action" model="ir.actions.act_window">
+        <field name="name">CRM Events</field>
+        <field name="res_model">focus.crm.event</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="focus_crm_menu" name="CRM" parent="focus_base.focus_root_menu" sequence="65" groups="focus_base.group_focus_user"/>
+    <menuitem id="focus_crm_event_menu" name="Customer Events" parent="focus_crm_menu" action="focus_crm_event_action" sequence="10"/>
+    <menuitem id="focus_whatsapp_template_menu" name="WhatsApp Templates" parent="focus_crm_menu" action="focus_whatsapp_template_action" sequence="20" groups="focus_base.group_focus_manager"/>
+</odoo>

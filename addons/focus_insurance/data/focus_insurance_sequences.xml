@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="focus_insurance_claim_sequence" model="ir.sequence">
+        <field name="name">Focus Insurance Claim</field>
+        <field name="code">focus.insurance.claim</field>
+        <field name="prefix">CLM/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="focus_insurance_statement_sequence" model="ir.sequence">
+        <field name="name">Focus Insurance Statement</field>
+        <field name="code">focus.insurance.statement</field>
+        <field name="prefix">INS/ST/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="focus_insurance_collection_sequence" model="ir.sequence">
+        <field name="name">Focus Insurance Collection</field>
+        <field name="code">focus.insurance.collection</field>
+        <field name="prefix">INS/COL/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="focus_insurance_dispute_sequence" model="ir.sequence">
+        <field name="name">Focus Insurance Dispute</field>
+        <field name="code">focus.insurance.dispute</field>
+        <field name="prefix">INS/DSP/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

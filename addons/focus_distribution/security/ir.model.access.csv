@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_focus_distribution_route_user,focus.distribution.route user,model_focus_distribution_route,focus_base.group_focus_user,1,0,0,0
+access_focus_distribution_route_manager,focus.distribution.route manager,model_focus_distribution_route,focus_base.group_focus_manager,1,1,1,0
+access_focus_distribution_route_admin,focus.distribution.route admin,model_focus_distribution_route,focus_base.group_focus_admin,1,1,1,1
+access_focus_distribution_stop_user,focus.distribution.stop user,model_focus_distribution_stop,focus_base.group_focus_user,1,0,0,0
+access_focus_distribution_stop_manager,focus.distribution.stop manager,model_focus_distribution_stop,focus_base.group_focus_manager,1,1,1,0
+access_focus_distribution_stop_admin,focus.distribution.stop admin,model_focus_distribution_stop,focus_base.group_focus_admin,1,1,1,1
+access_focus_delivery_feedback_user,focus.delivery.feedback user,model_focus_delivery_feedback,focus_base.group_focus_user,1,1,1,0
+access_focus_delivery_feedback_manager,focus.delivery.feedback manager,model_focus_delivery_feedback,focus_base.group_focus_manager,1,1,1,0
+access_focus_delivery_feedback_admin,focus.delivery.feedback admin,model_focus_delivery_feedback,focus_base.group_focus_admin,1,1,1,1
+access_focus_return_pickup_user,focus.return.pickup user,model_focus_return_pickup,focus_base.group_focus_user,1,1,1,0
+access_focus_return_pickup_manager,focus.return.pickup manager,model_focus_return_pickup,focus_base.group_focus_manager,1,1,1,0
+access_focus_return_pickup_admin,focus.return.pickup admin,model_focus_return_pickup,focus_base.group_focus_admin,1,1,1,1

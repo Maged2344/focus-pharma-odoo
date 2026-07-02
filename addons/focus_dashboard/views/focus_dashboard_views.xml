@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="focus_dashboard_board_view_list" model="ir.ui.view">
+        <field name="name">focus.dashboard.board.list</field>
+        <field name="model">focus.dashboard.board</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'refreshed'">
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_dashboard_board_view_form" model="ir.ui.view">
+        <field name="name">focus.dashboard.board.form</field>
+        <field name="model">focus.dashboard.board</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_refresh" type="object" string="Refresh" invisible="state == 'locked'"/>
+                    <button name="action_lock" type="object" string="Lock" invisible="state != 'refreshed'" groups="focus_base.group_focus_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,refreshed,locked"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <field name="line_ids">
+                        <list>
+                            <field name="sequence" widget="handle"/>
+                            <field name="tile_type"/>
+                            <field name="name"/>
+                            <field name="count_value"/>
+                            <field name="amount_value"/>
+                            <field name="note"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_dashboard_board_action" model="ir.actions.act_window">
+        <field name="name">Dashboards</field>
+        <field name="res_model">focus.dashboard.board</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="focus_dashboard_menu" name="Dashboard" parent="focus_base.focus_root_menu" action="focus_dashboard_board_action" sequence="5" groups="focus_base.group_focus_user"/>
+</odoo>

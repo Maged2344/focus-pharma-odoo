@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="focus_notification_provider_view_list" model="ir.ui.view">
+        <field name="name">focus.notification.provider.list</field>
+        <field name="model">focus.notification.provider</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="channel"/>
+                <field name="endpoint_url"/>
+                <field name="active"/>
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_notification_provider_view_form" model="ir.ui.view">
+        <field name="name">focus.notification.provider.form</field>
+        <field name="model">focus.notification.provider</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="active"/>
+                        <field name="channel"/>
+                        <field name="company_id"/>
+                    </group>
+                    <group string="Provider Connection">
+                        <field name="endpoint_url"/>
+                        <field name="auth_token" password="True"/>
+                        <field name="timeout_seconds"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_notification_message_view_list" model="ir.ui.view">
+        <field name="name">focus.notification.message.list</field>
+        <field name="model">focus.notification.message</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'sent'" decoration-danger="state == 'failed'" decoration-info="state == 'queued'">
+                <field name="create_date"/>
+                <field name="state"/>
+                <field name="provider_id"/>
+                <field name="channel"/>
+                <field name="recipient"/>
+                <field name="subject"/>
+                <field name="sent_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_notification_message_view_form" model="ir.ui.view">
+        <field name="name">focus.notification.message.form</field>
+        <field name="model">focus.notification.message</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_queue" string="Queue" type="object" invisible="state != 'draft'"/>
+                    <button name="action_send" string="Send" type="object" class="btn-primary" invisible="state not in ('draft', 'queued', 'failed')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,queued,sent,failed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="provider_id"/>
+                            <field name="channel"/>
+                            <field name="recipient"/>
+                            <field name="subject"/>
+                        </group>
+                        <group>
+                            <field name="related_model"/>
+                            <field name="related_id"/>
+                            <field name="sent_at" readonly="1"/>
+                            <field name="company_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="body"/>
+                        <field name="payload_json"/>
+                        <field name="error_message" readonly="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_notification_provider_action" model="ir.actions.act_window">
+        <field name="name">Notification Providers</field>
+        <field name="res_model">focus.notification.provider</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_notification_message_action" model="ir.actions.act_window">
+        <field name="name">Notification Messages</field>
+        <field name="res_model">focus.notification.message</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="focus_notification_menu" name="Notifications" parent="focus_base.focus_root_menu" sequence="70" groups="focus_base.group_focus_manager"/>
+    <menuitem id="focus_notification_message_menu" name="Messages" parent="focus_notification_menu" action="focus_notification_message_action" sequence="10"/>
+    <menuitem id="focus_notification_provider_menu" name="Providers" parent="focus_base.focus_configuration_menu" action="focus_notification_provider_action" sequence="30" groups="focus_base.group_focus_manager"/>
+</odoo>

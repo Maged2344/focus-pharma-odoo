@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="focus_kpi_scorecard_view_list" model="ir.ui.view">
+        <field name="name">focus.kpi.scorecard.list</field>
+        <field name="model">focus.kpi.scorecard</field>
+        <field name="arch" type="xml">
+            <list decoration-success="final_score &gt;= 90" decoration-warning="final_score &lt; 70">
+                <field name="name"/>
+                <field name="role"/>
+                <field name="user_id"/>
+                <field name="branch_id"/>
+                <field name="period_from"/>
+                <field name="period_to"/>
+                <field name="weighted_score"/>
+                <field name="manager_score"/>
+                <field name="final_score"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_kpi_scorecard_view_form" model="ir.ui.view">
+        <field name="name">focus.kpi.scorecard.form</field>
+        <field name="model">focus.kpi.scorecard</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" invisible="state != 'draft'"/>
+                    <button name="action_lock" type="object" string="Lock" invisible="state != 'confirmed'" groups="focus_base.group_focus_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,locked"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="role"/>
+                            <field name="user_id"/>
+                            <field name="branch_id"/>
+                            <field name="period_from"/>
+                            <field name="period_to"/>
+                        </group>
+                        <group>
+                            <field name="weighted_score"/>
+                            <field name="manager_score"/>
+                            <field name="final_score"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <list editable="bottom">
+                            <field name="sequence"/>
+                            <field name="name"/>
+                            <field name="metric_type"/>
+                            <field name="target_value"/>
+                            <field name="actual_value"/>
+                            <field name="weight"/>
+                            <field name="score"/>
+                            <field name="report_metric_id"/>
+                            <field name="note"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_kpi_scorecard_action" model="ir.actions.act_window">
+        <field name="name">KPI Scorecards</field>
+        <field name="res_model">focus.kpi.scorecard</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="focus_kpi_menu" name="KPI" parent="focus_base.focus_root_menu" sequence="85" groups="focus_base.group_focus_user"/>
+    <menuitem id="focus_kpi_scorecard_menu" name="Scorecards" parent="focus_kpi_menu" action="focus_kpi_scorecard_action" sequence="10"/>
+</odoo>

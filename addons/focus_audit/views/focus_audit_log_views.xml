@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="focus_audit_log_view_list" model="ir.ui.view">
+        <field name="name">focus.audit.log.list</field>
+        <field name="model">focus.audit.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="event_at"/>
+                <field name="user_id"/>
+                <field name="action_type"/>
+                <field name="model_name"/>
+                <field name="record_display"/>
+                <field name="ip_address"/>
+                <field name="integrity_state"/>
+                <field name="archived"/>
+                <field name="approval_request_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_audit_log_view_form" model="ir.ui.view">
+        <field name="name">focus.audit.log.form</field>
+        <field name="model">focus.audit.log</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="event_at"/>
+                            <field name="user_id"/>
+                            <field name="user_login"/>
+                            <field name="user_role"/>
+                        </group>
+                        <group>
+                            <field name="action_type"/>
+                            <field name="model_name"/>
+                            <field name="record_id"/>
+                            <field name="record_display"/>
+                            <field name="company_id"/>
+                        </group>
+                    </group>
+                    <group string="Context">
+                        <field name="ip_address"/>
+                        <field name="device"/>
+                        <field name="location"/>
+                        <field name="approval_request_id"/>
+                    </group>
+                    <group string="Values">
+                        <field name="before_values"/>
+                        <field name="after_values"/>
+                        <field name="reason"/>
+                        <field name="checksum"/>
+                        <field name="integrity_state"/>
+                        <field name="archived"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_audit_rule_view_list" model="ir.ui.view">
+        <field name="name">focus.audit.rule.list</field>
+        <field name="model">focus.audit.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="model_name"/>
+                <field name="capture_create"/>
+                <field name="capture_write"/>
+                <field name="capture_unlink"/>
+                <field name="retention_days"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_audit_rule_view_form" model="ir.ui.view">
+        <field name="name">focus.audit.rule.form</field>
+        <field name="model">focus.audit.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_archive_old_logs" type="object" string="Archive Old Logs"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="model_name"/>
+                        <field name="retention_days"/>
+                        <field name="active"/>
+                    </group>
+                    <group string="Capture Events">
+                        <field name="capture_create"/>
+                        <field name="capture_write"/>
+                        <field name="capture_unlink"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_audit_anomaly_view_list" model="ir.ui.view">
+        <field name="name">focus.audit.anomaly.list</field>
+        <field name="model">focus.audit.anomaly</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="severity in ('high', 'critical')" decoration-success="state == 'closed'">
+                <field name="name"/>
+                <field name="log_id"/>
+                <field name="anomaly_type"/>
+                <field name="severity"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_audit_anomaly_view_form" model="ir.ui.view">
+        <field name="name">focus.audit.anomaly.form</field>
+        <field name="model">focus.audit.anomaly</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_review" type="object" string="Review" invisible="state != 'new'"/>
+                    <button name="action_close" type="object" string="Close" invisible="state == 'closed'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,reviewing,closed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="log_id"/>
+                        <field name="anomaly_type"/>
+                        <field name="severity"/>
+                    </group>
+                    <field name="details"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_audit_log_action" model="ir.actions.act_window">
+        <field name="name">Audit Logs</field>
+        <field name="res_model">focus.audit.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_audit_rule_action" model="ir.actions.act_window">
+        <field name="name">Audit Rules</field>
+        <field name="res_model">focus.audit.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_audit_anomaly_action" model="ir.actions.act_window">
+        <field name="name">Audit Anomalies</field>
+        <field name="res_model">focus.audit.anomaly</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="focus_audit_menu" name="Audit" parent="focus_base.focus_root_menu" sequence="80" groups="focus_base.group_focus_auditor"/>
+    <menuitem id="focus_audit_log_menu" name="Audit Logs" parent="focus_audit_menu" action="focus_audit_log_action" sequence="10"/>
+    <menuitem id="focus_audit_rule_menu" name="Audit Rules" parent="focus_audit_menu" action="focus_audit_rule_action" sequence="20" groups="focus_base.group_focus_manager"/>
+    <menuitem id="focus_audit_anomaly_menu" name="Anomalies" parent="focus_audit_menu" action="focus_audit_anomaly_action" sequence="30"/>
+
+    <record id="focus_audit_integrity_cron" model="ir.cron">
+        <field name="name">Focus Audit Integrity Check</field>
+        <field name="model_id" ref="model_focus_audit_log"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_verify_integrity()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="focus_audit_retention_cron" model="ir.cron">
+        <field name="name">Focus Audit Retention Archive</field>
+        <field name="model_id" ref="model_focus_audit_rule"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_apply_retention()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">months</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

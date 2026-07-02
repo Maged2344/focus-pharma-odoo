@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="focus_api_token_view_list" model="ir.ui.view">
+        <field name="name">focus.api.token.list</field>
+        <field name="model">focus.api.token</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="partner_id"/>
+                <field name="rate_limit_per_hour"/>
+                <field name="last_used_at"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_api_token_view_form" model="ir.ui.view">
+        <field name="name">focus.api.token.form</field>
+        <field name="model">focus.api.token</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_rotate_token" type="object" string="Rotate Token" groups="focus_base.group_focus_manager"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="user_id"/>
+                            <field name="partner_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="token" password="True"/>
+                            <field name="rate_limit_per_hour"/>
+                            <field name="last_used_at"/>
+                        </group>
+                    </group>
+                    <field name="log_ids">
+                        <list>
+                            <field name="request_at"/>
+                            <field name="endpoint"/>
+                            <field name="remote_addr"/>
+                            <field name="status"/>
+                            <field name="message"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_api_token_action" model="ir.actions.act_window">
+        <field name="name">API Tokens</field>
+        <field name="res_model">focus.api.token</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_api_log_action" model="ir.actions.act_window">
+        <field name="name">API Logs</field>
+        <field name="res_model">focus.api.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="focus_api_menu" name="API" parent="focus_base.focus_root_menu" sequence="90" groups="focus_base.group_focus_manager"/>
+    <menuitem id="focus_api_token_menu" name="Tokens" parent="focus_api_menu" action="focus_api_token_action" sequence="10"/>
+    <menuitem id="focus_api_log_menu" name="Logs" parent="focus_api_menu" action="focus_api_log_action" sequence="20"/>
+</odoo>

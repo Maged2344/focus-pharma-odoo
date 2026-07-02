@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="focus_pos.ProductScreenButtons" t-inherit="point_of_sale.ProductScreen" t-inherit-mode="extension">
+        <xpath expr="//div[contains(@class, 'control-buttons')]" position="inside">
+            <div class="focus-pos-buttons d-flex gap-2">
+                <button class="btn btn-secondary focus-pos-button" t-on-click="focusLookupInsurance">Insurance</button>
+                <button class="btn btn-secondary focus-pos-button" t-on-click="focusCheckStock">Stock</button>
+                <button class="btn btn-secondary focus-pos-button" t-on-click="focusRequestOverride">Override</button>
+            </div>
+        </xpath>
+    </t>
+</templates>

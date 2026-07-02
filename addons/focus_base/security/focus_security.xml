@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_focus_pharma" model="ir.module.category">
+        <field name="name">Focus Pharma</field>
+        <field name="description">Focus Pharma ERP access groups</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="group_focus_user" model="res.groups">
+        <field name="name">Focus User</field>
+        <field name="category_id" ref="module_category_focus_pharma"/>
+    </record>
+
+    <record id="group_focus_cashier" model="res.groups">
+        <field name="name">Cashier</field>
+        <field name="category_id" ref="module_category_focus_pharma"/>
+        <field name="implied_ids" eval="[(4, ref('group_focus_user'))]"/>
+    </record>
+
+    <record id="group_focus_warehouse" model="res.groups">
+        <field name="name">Warehouse User</field>
+        <field name="category_id" ref="module_category_focus_pharma"/>
+        <field name="implied_ids" eval="[(4, ref('group_focus_user'))]"/>
+    </record>
+
+    <record id="group_focus_branch_manager" model="res.groups">
+        <field name="name">Branch Manager</field>
+        <field name="category_id" ref="module_category_focus_pharma"/>
+        <field name="implied_ids" eval="[(4, ref('group_focus_user'))]"/>
+    </record>
+
+    <record id="group_focus_helpdesk" model="res.groups">
+        <field name="name">Helpdesk User</field>
+        <field name="category_id" ref="module_category_focus_pharma"/>
+        <field name="implied_ids" eval="[(4, ref('group_focus_user'))]"/>
+    </record>
+
+    <record id="group_focus_auditor" model="res.groups">
+        <field name="name">Auditor</field>
+        <field name="category_id" ref="module_category_focus_pharma"/>
+        <field name="implied_ids" eval="[(4, ref('group_focus_user'))]"/>
+    </record>
+
+    <record id="group_focus_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="category_id" ref="module_category_focus_pharma"/>
+        <field name="implied_ids" eval="[(4, ref('group_focus_branch_manager'))]"/>
+    </record>
+
+    <record id="group_focus_admin" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="category_id" ref="module_category_focus_pharma"/>
+        <field name="implied_ids" eval="[(4, ref('group_focus_manager')), (4, ref('base.group_system'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="focus_approval_rule_view_list" model="ir.ui.view">
+        <field name="name">focus.approval.rule.list</field>
+        <field name="model">focus.approval.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence"/>
+                <field name="name"/>
+                <field name="model_name"/>
+                <field name="action_type"/>
+                <field name="min_amount"/>
+                <field name="max_amount"/>
+                <field name="approver_group_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_approval_rule_view_form" model="ir.ui.view">
+        <field name="name">focus.approval.rule.form</field>
+        <field name="model">focus.approval.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="active"/>
+                            <field name="sequence"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="model_name"/>
+                            <field name="action_type"/>
+                            <field name="approver_group_id"/>
+                        </group>
+                    </group>
+                    <group string="Amount Range">
+                        <field name="currency_id"/>
+                        <field name="min_amount"/>
+                        <field name="max_amount"/>
+                    </group>
+                    <group string="Controls">
+                        <field name="require_reason"/>
+                        <field name="notify_on_submit"/>
+                        <field name="notify_on_bypass"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_approval_request_view_list" model="ir.ui.view">
+        <field name="name">focus.approval.request.list</field>
+        <field name="model">focus.approval.request</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state == 'pending'" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'">
+                <field name="name"/>
+                <field name="state"/>
+                <field name="rule_id"/>
+                <field name="reference_model"/>
+                <field name="reference_display"/>
+                <field name="requester_id"/>
+                <field name="approver_id"/>
+                <field name="amount"/>
+                <field name="submitted_at"/>
+                <field name="decided_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_approval_request_view_form" model="ir.ui.view">
+        <field name="name">focus.approval.request.form</field>
+        <field name="model">focus.approval.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" string="Submit" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" string="Approve" type="object" class="btn-primary" invisible="state != 'pending'"/>
+                    <button name="action_reject" string="Reject" type="object" invisible="state != 'pending'"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state not in ('draft', 'pending')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,pending,approved,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="rule_id"/>
+                            <field name="company_id"/>
+                            <field name="approver_group_id"/>
+                        </group>
+                        <group>
+                            <field name="requester_id" readonly="1"/>
+                            <field name="approver_id" readonly="1"/>
+                            <field name="submitted_at" readonly="1"/>
+                            <field name="decided_at" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Reference">
+                        <field name="reference_model"/>
+                        <field name="reference_id"/>
+                        <field name="reference_display" readonly="1"/>
+                    </group>
+                    <group string="Decision">
+                        <field name="currency_id"/>
+                        <field name="amount"/>
+                        <field name="reason"/>
+                        <field name="decision_note"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_approval_rule_action" model="ir.actions.act_window">
+        <field name="name">Approval Rules</field>
+        <field name="res_model">focus.approval.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_approval_request_action" model="ir.actions.act_window">
+        <field name="name">Approval Requests</field>
+        <field name="res_model">focus.approval.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="focus_approval_menu" name="Approvals" parent="focus_root_menu" sequence="20" groups="focus_base.group_focus_user"/>
+    <menuitem id="focus_approval_request_menu" name="Requests" parent="focus_approval_menu" action="focus_approval_request_action" sequence="10"/>
+    <menuitem id="focus_approval_rule_menu" name="Rules" parent="focus_configuration_menu" action="focus_approval_rule_action" sequence="20" groups="focus_base.group_focus_manager"/>
+</odoo>

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="focus_report_snapshot_view_list" model="ir.ui.view">
+        <field name="name">focus.report.snapshot.list</field>
+        <field name="model">focus.report.snapshot</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'generated'">
+                <field name="name"/>
+                <field name="report_type"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="branch_id"/>
+                <field name="total_amount"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_report_snapshot_view_form" model="ir.ui.view">
+        <field name="name">focus.report.snapshot.form</field>
+        <field name="model">focus.report.snapshot</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generate" type="object" string="Generate" invisible="state == 'closed'"/>
+                    <button name="action_close" type="object" string="Close" invisible="state != 'generated'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,generated,closed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="report_type"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="branch_id"/>
+                            <field name="schedule_id"/>
+                        </group>
+                        <group>
+                            <field name="currency_id"/>
+                            <field name="total_amount"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <list>
+                            <field name="name"/>
+                            <field name="amount"/>
+                            <field name="quantity"/>
+                            <field name="partner_id"/>
+                            <field name="product_id"/>
+                            <field name="product_category_id"/>
+                            <field name="user_id"/>
+                            <field name="route_id"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_report_snapshot_action" model="ir.actions.act_window">
+        <field name="name">Report Snapshots</field>
+        <field name="res_model">focus.report.snapshot</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_report_export_action" model="ir.actions.act_window">
+        <field name="name">Report Exports</field>
+        <field name="res_model">focus.report.export</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_report_schedule_action" model="ir.actions.act_window">
+        <field name="name">Report Schedules</field>
+        <field name="res_model">focus.report.schedule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_report_export_view_list" model="ir.ui.view">
+        <field name="name">focus.report.export.list</field>
+        <field name="model">focus.report.export</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state in ('generated', 'queued', 'delivered')">
+                <field name="name"/>
+                <field name="snapshot_id"/>
+                <field name="export_format"/>
+                <field name="rtl_layout"/>
+                <field name="attachment_filename"/>
+                <field name="generated_by_id"/>
+                <field name="generated_at"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_report_export_view_form" model="ir.ui.view">
+        <field name="name">focus.report.export.form</field>
+        <field name="model">focus.report.export</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generate" type="object" string="Generate" invisible="state == 'delivered'"/>
+                    <button name="action_queue_delivery" type="object" string="Queue Delivery" invisible="state not in ('generated', 'delivered')"/>
+                    <button name="action_mark_delivered" type="object" string="Mark Delivered" invisible="state not in ('generated', 'queued')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,generated,queued,delivered"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="snapshot_id"/>
+                            <field name="export_format"/>
+                            <field name="rtl_layout"/>
+                        </group>
+                        <group>
+                            <field name="generated_by_id"/>
+                            <field name="generated_at"/>
+                            <field name="attachment_filename"/>
+                            <field name="attachment_id"/>
+                            <field name="delivery_message_id"/>
+                        </group>
+                    </group>
+                    <field name="export_payload"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_report_schedule_view_list" model="ir.ui.view">
+        <field name="name">focus.report.schedule.list</field>
+        <field name="model">focus.report.schedule</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'active'" decoration-muted="state == 'paused'">
+                <field name="name"/>
+                <field name="report_type"/>
+                <field name="frequency"/>
+                <field name="next_run_date"/>
+                <field name="last_run_date"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_report_schedule_view_form" model="ir.ui.view">
+        <field name="name">focus.report.schedule.form</field>
+        <field name="model">focus.report.schedule</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_activate" type="object" string="Activate" invisible="state == 'active'"/>
+                    <button name="action_pause" type="object" string="Pause" invisible="state != 'active'"/>
+                    <button name="action_run_now" type="object" string="Run Now"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,paused"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="report_type"/>
+                            <field name="frequency"/>
+                            <field name="branch_id"/>
+                            <field name="export_format"/>
+                        </group>
+                        <group>
+                            <field name="next_run_date"/>
+                            <field name="last_run_date"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <field name="recipient_ids" widget="many2many_tags"/>
+                    <field name="snapshot_ids">
+                        <list>
+                            <field name="name"/>
+                            <field name="report_type"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="state"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <menuitem id="focus_reports_menu" name="Reports" parent="focus_base.focus_root_menu" sequence="80" groups="focus_base.group_focus_user"/>
+    <menuitem id="focus_report_snapshot_menu" name="Snapshots" parent="focus_reports_menu" action="focus_report_snapshot_action" sequence="10"/>
+    <menuitem id="focus_report_export_menu" name="Exports" parent="focus_reports_menu" action="focus_report_export_action" sequence="20" groups="focus_base.group_focus_manager"/>
+    <menuitem id="focus_report_schedule_menu" name="Schedules" parent="focus_reports_menu" action="focus_report_schedule_action" sequence="30" groups="focus_base.group_focus_manager"/>
+
+    <record id="focus_report_schedule_cron" model="ir.cron">
+        <field name="name">Focus Report Schedules</field>
+        <field name="model_id" ref="model_focus_report_schedule"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_run_due_schedules()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

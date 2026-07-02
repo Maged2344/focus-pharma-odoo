@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_focus_replenishment_plan_user,focus.replenishment.plan user,model_focus_replenishment_plan,focus_base.group_focus_user,1,0,0,0
+access_focus_replenishment_plan_manager,focus.replenishment.plan manager,model_focus_replenishment_plan,focus_base.group_focus_manager,1,1,1,0
+access_focus_replenishment_plan_admin,focus.replenishment.plan admin,model_focus_replenishment_plan,focus_base.group_focus_admin,1,1,1,1
+access_focus_replenishment_line_user,focus.replenishment.line user,model_focus_replenishment_line,focus_base.group_focus_user,1,0,0,0
+access_focus_replenishment_line_manager,focus.replenishment.line manager,model_focus_replenishment_line,focus_base.group_focus_manager,1,1,1,0
+access_focus_replenishment_line_admin,focus.replenishment.line admin,model_focus_replenishment_line,focus_base.group_focus_admin,1,1,1,1

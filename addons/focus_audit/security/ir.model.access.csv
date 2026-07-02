@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_focus_audit_log_auditor,focus.audit.log auditor,model_focus_audit_log,focus_base.group_focus_auditor,1,0,0,0
+access_focus_audit_log_manager,focus.audit.log manager,model_focus_audit_log,focus_base.group_focus_manager,1,0,0,0
+access_focus_audit_log_admin,focus.audit.log admin,model_focus_audit_log,focus_base.group_focus_admin,1,0,1,0
+access_focus_audit_rule_manager,focus.audit.rule manager,model_focus_audit_rule,focus_base.group_focus_manager,1,1,1,0
+access_focus_audit_rule_admin,focus.audit.rule admin,model_focus_audit_rule,focus_base.group_focus_admin,1,1,1,1
+access_focus_audit_anomaly_auditor,focus.audit.anomaly auditor,model_focus_audit_anomaly,focus_base.group_focus_auditor,1,1,0,0
+access_focus_audit_anomaly_manager,focus.audit.anomaly manager,model_focus_audit_anomaly,focus_base.group_focus_manager,1,1,1,0
+access_focus_audit_anomaly_admin,focus.audit.anomaly admin,model_focus_audit_anomaly,focus_base.group_focus_admin,1,1,1,1

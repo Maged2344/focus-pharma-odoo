@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="focus_distribution_route_view_list" model="ir.ui.view">
+        <field name="name">focus.distribution.route.list</field>
+        <field name="model">focus.distribution.route</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'done'" decoration-warning="state == 'in_progress'">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="driver_id"/>
+                <field name="vehicle_id"/>
+                <field name="warehouse_id"/>
+                <field name="on_time_percent"/>
+                <field name="average_rating"/>
+                <field name="overdue_stop_count"/>
+                <field name="rating_request_count"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_distribution_route_view_form" model="ir.ui.view">
+        <field name="name">focus.distribution.route.form</field>
+        <field name="model">focus.distribution.route</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start" type="object" string="Start" invisible="state != 'draft'"/>
+                    <button name="action_done" type="object" string="Done" invisible="state != 'in_progress'"/>
+                    <button name="action_check_sla" type="object" string="Check SLA" invisible="state == 'cancelled'"/>
+                    <button name="action_send_rating_requests" type="object" string="Queue Ratings" invisible="state not in ('in_progress', 'done')"/>
+                    <button name="action_generate_driver_scorecard" type="object" string="Driver Scorecard" invisible="state != 'done'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('done', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,done"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="date"/>
+                            <field name="driver_id"/>
+                            <field name="vehicle_id"/>
+                            <field name="warehouse_id"/>
+                        </group>
+                        <group>
+                            <field name="on_time_percent"/>
+                            <field name="average_rating"/>
+                            <field name="overdue_stop_count"/>
+                            <field name="rating_request_count"/>
+                            <field name="scorecard_id"/>
+                        </group>
+                    </group>
+                    <field name="stop_ids">
+                        <list editable="bottom" decoration-danger="state == 'failed'" decoration-success="state == 'delivered'">
+                            <field name="sequence"/>
+                            <field name="partner_id"/>
+                            <field name="picking_id"/>
+                            <field name="planned_arrival"/>
+                            <field name="actual_arrival"/>
+                            <field name="sla_state"/>
+                            <field name="on_time"/>
+                            <field name="rating_request_state"/>
+                            <field name="rating"/>
+                            <field name="state"/>
+                            <field name="feedback_note"/>
+                            <field name="issue_photo" filename="issue_photo_filename"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_distribution_route_action" model="ir.actions.act_window">
+        <field name="name">Distribution Routes</field>
+        <field name="res_model">focus.distribution.route</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_delivery_feedback_view_list" model="ir.ui.view">
+        <field name="name">focus.delivery.feedback.list</field>
+        <field name="model">focus.delivery.feedback</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="rating &lt;= 2" decoration-success="state == 'closed'">
+                <field name="stop_id"/>
+                <field name="partner_id"/>
+                <field name="rating"/>
+                <field name="issue_photo" filename="issue_photo_filename"/>
+                <field name="crm_event_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_delivery_feedback_action" model="ir.actions.act_window">
+        <field name="name">Delivery Feedback</field>
+        <field name="res_model">focus.delivery.feedback</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_return_pickup_view_list" model="ir.ui.view">
+        <field name="name">focus.return.pickup.list</field>
+        <field name="model">focus.return.pickup</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="scheduled_date"/>
+                <field name="partner_id"/>
+                <field name="sale_order_id"/>
+                <field name="credit_note_id"/>
+                <field name="driver_id"/>
+                <field name="vehicle_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_return_pickup_action" model="ir.actions.act_window">
+        <field name="name">Return Pickups</field>
+        <field name="res_model">focus.return.pickup</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_stock_picking_form_inherit_distribution" model="ir.ui.view">
+        <field name="name">stock.picking.form.focus.distribution</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Focus Distribution">
+                    <group>
+                        <field name="focus_route_id"/>
+                        <field name="focus_driver_id"/>
+                        <field name="focus_vehicle_id"/>
+                        <field name="focus_delivery_rating"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem id="focus_distribution_menu" name="Distribution" parent="focus_base.focus_root_menu" sequence="68" groups="focus_base.group_focus_user"/>
+    <menuitem id="focus_distribution_route_menu" name="Routes" parent="focus_distribution_menu" action="focus_distribution_route_action" sequence="10"/>
+    <menuitem id="focus_delivery_feedback_menu" name="Delivery Feedback" parent="focus_distribution_menu" action="focus_delivery_feedback_action" sequence="20"/>
+    <menuitem id="focus_return_pickup_menu" name="Return Pickups" parent="focus_distribution_menu" action="focus_return_pickup_action" sequence="30"/>
+</odoo>

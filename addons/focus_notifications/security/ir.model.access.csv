@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_focus_notification_provider_manager,focus.notification.provider manager,model_focus_notification_provider,focus_base.group_focus_manager,1,1,1,0
+access_focus_notification_provider_admin,focus.notification.provider admin,model_focus_notification_provider,focus_base.group_focus_admin,1,1,1,1
+access_focus_notification_message_user,focus.notification.message user,model_focus_notification_message,focus_base.group_focus_user,1,0,0,0
+access_focus_notification_message_manager,focus.notification.message manager,model_focus_notification_message,focus_base.group_focus_manager,1,1,1,0
+access_focus_notification_message_admin,focus.notification.message admin,model_focus_notification_message,focus_base.group_focus_admin,1,1,1,1

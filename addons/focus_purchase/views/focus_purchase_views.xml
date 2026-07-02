@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="focus_supplier_offer_view_list" model="ir.ui.view">
+        <field name="name">focus.supplier.offer.list</field>
+        <field name="model">focus.supplier.offer</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="supplier_id"/>
+                <field name="product_id"/>
+                <field name="price_unit"/>
+                <field name="min_qty"/>
+                <field name="lead_time_days"/>
+                <field name="moq"/>
+                <field name="expiry_policy_days"/>
+                <field name="score"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_supplier_offer_view_form" model="ir.ui.view">
+        <field name="name">focus.supplier.offer.form</field>
+        <field name="model">focus.supplier.offer</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="supplier_id"/>
+                            <field name="product_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="currency_id"/>
+                            <field name="price_unit"/>
+                            <field name="min_qty"/>
+                            <field name="moq"/>
+                            <field name="lead_time_days"/>
+                            <field name="expiry_policy_days"/>
+                        </group>
+                    </group>
+                    <group string="Validity">
+                        <field name="valid_from"/>
+                        <field name="valid_to"/>
+                        <field name="score"/>
+                    </group>
+                    <field name="notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_supplier_offer_action" model="ir.actions.act_window">
+        <field name="name">Supplier Offers</field>
+        <field name="res_model">focus.supplier.offer</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_purchase_budget_view_list" model="ir.ui.view">
+        <field name="name">focus.purchase.budget.list</field>
+        <field name="model">focus.purchase.budget</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="remaining_amount &lt; 0">
+                <field name="name"/>
+                <field name="branch_id"/>
+                <field name="product_category_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="amount_limit"/>
+                <field name="committed_amount"/>
+                <field name="remaining_amount"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="focus_purchase_budget_view_form" model="ir.ui.view">
+        <field name="name">focus.purchase.budget.form</field>
+        <field name="model">focus.purchase.budget</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="company_id"/>
+                            <field name="branch_id"/>
+                            <field name="product_category_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="currency_id"/>
+                            <field name="amount_limit"/>
+                            <field name="committed_amount"/>
+                            <field name="remaining_amount"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="focus_purchase_budget_action" model="ir.actions.act_window">
+        <field name="name">Purchase Budgets</field>
+        <field name="res_model">focus.purchase.budget</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_purchase_match_action" model="ir.actions.act_window">
+        <field name="name">3-Way Matches</field>
+        <field name="res_model">focus.purchase.match</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_supplier_reconciliation_action" model="ir.actions.act_window">
+        <field name="name">Supplier Reconciliations</field>
+        <field name="res_model">focus.supplier.reconciliation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_supplier_return_action" model="ir.actions.act_window">
+        <field name="name">Supplier Returns</field>
+        <field name="res_model">focus.supplier.return</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_purchase_status_report_action" model="ir.actions.act_window">
+        <field name="name">PO Status Reports</field>
+        <field name="res_model">focus.purchase.status.report</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="focus_purchase_order_form_inherit" model="ir.ui.view">
+        <field name="name">purchase.order.form.focus.purchase</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_focus_create_approval" type="object" string="Create Approval" invisible="not focus_requires_approval or focus_approval_request_id" groups="focus_base.group_focus_manager"/>
+            </xpath>
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Focus Controls">
+                    <group>
+                        <group>
+                            <field name="focus_budget_id"/>
+                            <field name="focus_requires_approval"/>
+                            <field name="focus_approval_request_id"/>
+                            <field name="focus_price_variance_total"/>
+                        </group>
+                        <group>
+                            <field name="focus_budget_exceeded"/>
+                            <field name="focus_inventory_limit_exceeded"/>
+                            <field name="focus_bypass_reason"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//field[@name='order_line']//field[@name='price_unit']" position="after">
+                <field name="focus_best_offer_id" optional="hide"/>
+                <field name="focus_best_price" optional="hide"/>
+                <field name="focus_price_variance" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="focus_stock_move_line_form_inherit_purchase" model="ir.ui.view">
+        <field name="name">stock.move.line.form.focus.purchase</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_stock_move_line_operation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='quantity']" position="after">
+                <field name="focus_carton_count" optional="hide"/>
+                <field name="focus_receipt_variance_note" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem id="focus_purchase_menu" name="Purchasing" parent="focus_base.focus_root_menu" sequence="40" groups="focus_base.group_focus_user"/>
+    <menuitem id="focus_supplier_offer_menu" name="Supplier Offers" parent="focus_purchase_menu" action="focus_supplier_offer_action" sequence="10"/>
+    <menuitem id="focus_purchase_budget_menu" name="Purchase Budgets" parent="focus_purchase_menu" action="focus_purchase_budget_action" sequence="20" groups="focus_base.group_focus_manager"/>
+    <menuitem id="focus_purchase_match_menu" name="3-Way Matches" parent="focus_purchase_menu" action="focus_purchase_match_action" sequence="30" groups="focus_base.group_focus_manager"/>
+    <menuitem id="focus_supplier_reconciliation_menu" name="Supplier Reconciliation" parent="focus_purchase_menu" action="focus_supplier_reconciliation_action" sequence="40" groups="focus_base.group_focus_manager"/>
+    <menuitem id="focus_supplier_return_menu" name="Supplier Returns" parent="focus_purchase_menu" action="focus_supplier_return_action" sequence="50" groups="focus_base.group_focus_manager"/>
+    <menuitem id="focus_purchase_status_report_menu" name="PO Status Reports" parent="focus_purchase_menu" action="focus_purchase_status_report_action" sequence="60" groups="focus_base.group_focus_manager"/>
+</odoo>
