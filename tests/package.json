@@ -1,0 +1,26 @@
+{
+  "name": "focus-pharma-odoo-tests",
+  "version": "1.0.0",
+  "description": "E2E, UI, POS, and health tests for Focus Pharma Odoo",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:ui": "npx playwright test --ui",
+    "test:headed": "npx playwright test --headed",
+    "test:smoke": "npx playwright test --grep @smoke",
+    "test:pages": "npx playwright test --grep @pages",
+    "test:auth": "npx playwright test --grep @auth",
+    "test:buttons": "npx playwright test --grep @buttons",
+    "test:records": "npx playwright test --grep @records",
+    "test:pos": "npx playwright test --grep @pos",
+    "test:api": "npx playwright test --grep @api",
+    "test:infra": "npx playwright test --grep @infra",
+    "test:modules": "npx playwright test --grep @modules",
+    "test:forms": "npx playwright test --grep @forms",
+    "test:workflows": "npx playwright test --grep @workflows",
+    "test:standard": "npx playwright test --grep @standard",
+    "report": "npx playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0"
+  }
+}

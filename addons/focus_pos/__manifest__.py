@@ -14,7 +14,6 @@
     "assets": {
         "point_of_sale._assets_pos": [
             "focus_pos/static/src/app/focus_pos_buttons.js",
-            "focus_pos/static/src/app/focus_pos_buttons.xml",
             "focus_pos/static/src/app/focus_pos.scss",
         ],
     },

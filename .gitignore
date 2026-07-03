@@ -5,3 +5,9 @@ __pycache__/
 .ruff_cache/
 enterprise/
 config/odoo.runtime.conf
+
+# Playwright test artifacts
+tests/node_modules/
+tests/playwright-report/
+tests/test-results/
+tests/.playwright/
